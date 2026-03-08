@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="SpineCare – Personalizirane vježbe za zdravu kralježnicu. Jačanje, istezanje i opuštanje.">
+    <meta name="theme-color" content="#6c63ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SpineCare – Zdrava Kralježnica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- HOME SCREEN -->
+        <div id="homeView" class="view active">
+            <div class="home-hero">
+                <div class="app-logo">
+                    <img src="icon-512.png" alt="SpineCare Logo">
+                </div>
+                <h1>SpineCare</h1>
+                <p class="tagline">Zdrava kralježnica, zdrav život</p>
+            </div>
+
+            <!-- Streak -->
+            <div class="streak-card" id="streakCard">
+                <span class="streak-fire">🔥</span>
+                <span class="streak-count" id="streakCount">0</span>
+                <span class="streak-label">dana zaredom</span>
+            </div>
+
+            <!-- Region Filter -->
+            <div class="card region-filter-card">
+                <h3>🎯 Ciljana područja</h3>
+                <div class="region-chips">
+                    <label class="chip active"><input type="checkbox" value="LUMBAR" checked> Lumbalni</label>
+                    <label class="chip active"><input type="checkbox" value="HIPS" checked> Kukovi</label>
+                    <label class="chip active"><input type="checkbox" value="THORACIC" checked> Torakalni</label>
+                    <label class="chip"><input type="checkbox" value="CERVICAL"> Vratna kralj.</label>
+                </div>
+            </div>
+
+            <!-- Duration -->
+            <div class="card">
+                <h3>⏱️ Trajanje treninga</h3>
+                <div class="time-buttons">
+                    <button class="time-btn" data-time="10">10 min</button>
+                    <button class="time-btn active" data-time="15">15 min</button>
+                    <button class="time-btn" data-time="20">20 min</button>
+                    <button class="time-btn" data-time="30">30 min</button>
+                </div>
+            </div>
+
+            <button id="startBtn" class="btn-primary pulse-btn">
+                <span>▶</span> Započni Trening
+            </button>
+
+            <div class="home-footer">
+                <a href="#" id="viewProgressLink" class="footer-link">📊 Napredak</a>
+            </div>
+
+            <!-- Install Banner -->
+            <div id="installBanner" class="install-banner hidden">
+                <span>📲 Instaliraj SpineCare na uređaj</span>
+                <button id="installBtn" class="btn-small">Instaliraj</button>
+                <button id="dismissInstall" class="btn-dismiss">✕</button>
+            </div>
+        </div>
+
+        <!-- WORKOUT SCREEN -->
+        <div id="workoutView" class="view">
+            <header class="workout-header">
+                <div class="header-left">
+                    <span id="workoutProgress">1 / 10</span>
+                    <div id="totalTimerContainer" class="total-timer">
+                        <span class="total-label">UKUPNO:</span>
+                        <span id="totalTimerText">15:00</span>
+                    </div>
+                    <button id="muteBtn" class="icon-btn" title="Glas">🔊</button>
+                </div>
+                <span id="workoutRegion" class="badge">LUMBAR</span>
+            </header>
+
+            <div class="exercise-visual">
+                <img id="exerciseGif" class="exercise-gif" src="" alt="Demonstracija vježbe">
+            </div>
+
+            <div class="timer-container">
+                <span id="prepLabel" class="prep-label" style="display:none;">PRIPREMA</span>
+                <svg class="progress-ring" width="140" height="140">
+                    <circle class="progress-ring__bg" cx="70" cy="70" r="62" />
+                    <circle class="progress-ring__circle" cx="70" cy="70" r="62" />
+                </svg>
+                <span id="timerText" class="timer-text">0:30</span>
+            </div>
+
+            <h2 id="exerciseName" class="exercise-name">Plank</h2>
+            <p id="exerciseDesc" class="exercise-desc">Opis vježbe</p>
+            <a id="videoLink" href="#" target="_blank" class="video-link">▶ Video upute</a>
+
+            <div class="workout-controls">
+                <button id="prevBtn" class="ctrl-btn">⟵</button>
+                <button id="pauseBtn" class="ctrl-btn ctrl-pause">Pauza</button>
+                <button id="nextBtn" class="ctrl-btn">Dalje ⟶</button>
+            </div>
+        </div>
+
+        <!-- WORKOUT COMPLETE -->
+        <div id="completeView" class="view">
+            <div class="complete-content">
+                <div class="trophy">🏆</div>
+                <h1>Bravo!</h1>
+                <p>Uspješno ste završili trening.</p>
+                <p class="motivational" id="motivationalText">Vaša kralježnica vam je zahvalna!</p>
+                <div class="complete-stats" id="completeStats"></div>
+                <button id="backHomeBtn" class="btn-primary">🏠 Početna</button>
+            </div>
+        </div>
+
+        <!-- PROGRESS SCREEN -->
+        <div id="progressView" class="view">
+            <header class="progress-header">
+                <button id="backFromProgressBtn" class="icon-btn">⟵</button>
+                <h2>📊 Vaš Napredak</h2>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalWorkouts">0</span>
+                    <span class="stat-label">Treninga</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalMinutes">0</span>
+                    <span class="stat-label">Minuta</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="currentStreak">0</span>
+                    <span class="stat-label">🔥 Streak</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Povijest treninga</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('SW registered'))
+                .catch(err => console.log('SW failed:', err));
+        }
+    </script>
+</body>
+
+</html>
